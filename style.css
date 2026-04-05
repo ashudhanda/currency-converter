@@ -1,0 +1,320 @@
+/* =============================================
+   CURRENCY CONVERTER - style.css
+   Simple, clean, and modern CSS
+   No frameworks used — pure CSS only
+   ============================================= */
+
+/* ---- CSS Variables (reusable color palette) ---- */
+:root {
+  --bg-start: #1a1a2e;       /* dark navy */
+  --bg-end:   #16213e;       /* deeper navy */
+  --card-bg:  #ffffff;
+  --primary:  #4361ee;       /* blue accent */
+  --primary-hover: #3a56d4;
+  --swap-bg:  #f0f4ff;
+  --text-dark: #1e293b;
+  --text-mid:  #64748b;
+  --text-light:#94a3b8;
+  --border:   #e2e8f0;
+  --result-bg:#f0f7ff;
+  --error-red:#ef4444;
+  --radius:   14px;
+  --shadow:   0 20px 60px rgba(0,0,0,0.25);
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  /* Gradient background */
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ---- Main Card ---- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 480px;
+  /* Subtle slide-up animation when page loads */
+  animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Header ---- */
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.header .icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* ---- Input Group (Amount Field) ---- */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label,
+.selector-box label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+  outline: none;
+  /* Smooth border color change on focus */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Highlight border when user clicks the input */
+.input-group input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.12);
+}
+
+/* Remove default number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+/* ---- Selectors Row (From / Swap / To) ---- */
+.selectors-row {
+  display: flex;
+  align-items: flex-end;    /* align to bottom so labels don't misalign */
+  gap: 10px;
+  margin-bottom: 22px;
+  width: 100%;              /* stay within card width */
+  overflow: hidden;         /* prevent any child from spilling out */
+}
+
+.selector-box {
+  flex: 1;                  /* each selector takes equal space */
+  min-width: 0;             /* IMPORTANT: prevents flex children from overflowing */
+}
+
+/* Container holding flag image + dropdown together */
+.flag-select {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.flag-select:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.12);
+}
+
+/* Flag image inside the dropdown */
+.flag-img {
+  width: 28px;
+  height: 20px;
+  object-fit: cover;
+  margin-left: 10px;
+  border-radius: 3px;
+  /* Hidden by default; shown by JS when flag loads */
+  display: none;
+}
+
+/* Currency select dropdown */
+.flag-select select {
+  flex: 1;
+  min-width: 0;              /* prevents text from forcing the box wider */
+  padding: 12px 10px;
+  border: none;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;   /* shows "..." if text is too long */
+}
+
+/* ---- Swap Button (middle, circular) ---- */
+.swap-btn {
+  background: var(--swap-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 50%;          /* makes it a circle */
+  width: 42px;
+  height: 42px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: bold;
+  margin-bottom: 2px;          /* slight nudge to visually center */
+  transition: background 0.2s, transform 0.2s, border-color 0.2s;
+  flex-shrink: 0;              /* don't let it shrink */
+}
+
+/* Rotate and color change on hover */
+.swap-btn:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  transform: rotate(180deg);
+}
+
+/* ---- Convert Button ---- */
+.convert-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  /* Smooth background and scale transition */
+  transition: background 0.2s ease, transform 0.1s ease;
+  margin-bottom: 20px;
+}
+
+.convert-btn:hover {
+  background: var(--primary-hover);
+}
+
+/* Slight press-down effect on click */
+.convert-btn:active {
+  transform: scale(0.98);
+}
+
+/* Loading state (added by JS while fetching) */
+.convert-btn.loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ---- Result Display Box ---- */
+.result-box {
+  background: var(--result-bg);
+  border: 1.5px solid #c7d9f8;
+  border-radius: 10px;
+  padding: 18px 20px;
+  text-align: center;
+  margin-bottom: 16px;
+  /* Hidden by default, revealed by JS */
+  display: none;
+  /* Smooth fade-in when shown */
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.result-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-light);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.result-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.result-rate {
+  font-size: 0.78rem;
+  color: var(--text-mid);
+  margin-top: 6px;
+}
+
+/* ---- Error Message ---- */
+.error-msg {
+  font-size: 0.82rem;
+  color: var(--error-red);
+  text-align: center;
+  min-height: 20px;           /* reserves space so layout doesn't jump */
+  font-weight: 500;
+}
+
+/* ---- Footer Note ---- */
+.footer-note {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-light);
+  margin-top: 14px;
+}
+
+.footer-note a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.footer-note a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Responsive (Mobile) ---- */
+@media (max-width: 420px) {
+  .card {
+    padding: 28px 20px;
+  }
+
+  .header h1 {
+    font-size: 1.4rem;
+  }
+
+  .result-value {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Currency Converter</title>
+
+    <!-- Linking our external CSS file -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Font: Poppins - clean and modern -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- ===== MAIN CARD ===== -->
+    <div class="card">
+
+      <!-- App Title -->
+      <div class="header">
+        <span class="icon">💱</span>
+        <h1>Currency Converter</h1>
+        <p class="subtitle">Live exchange rates · Updated daily</p>
+      </div>
+
+      <!-- ===== AMOUNT INPUT ===== -->
+      <div class="input-group">
+        <label for="amount">Amount</label>
+        <input
+          type="number"
+          id="amount"
+          placeholder="Enter amount..."
+          min="0"
+          value="1"
+        />
+      </div>
+
+      <!-- ===== CURRENCY SELECTORS ROW ===== -->
+      <div class="selectors-row">
+
+        <!-- FROM Currency -->
+        <div class="selector-box">
+          <label>From</label>
+          <div class="flag-select">
+            <!-- Flag image (hidden by default, shown via JS) -->
+            <img id="from-flag" src="" alt="" class="flag-img" />
+            <select id="from-currency">
+              <!-- Options loaded dynamically by JavaScript -->
+              <option>Loading...</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SWAP Button (in the middle) -->
+        <button class="swap-btn" id="swap-btn" title="Swap currencies">
+          ⇄
+        </button>
+
+        <!-- TO Currency -->
+        <div class="selector-box">
+          <label>To</label>
+          <div class="flag-select">
+            <img id="to-flag" src="" alt="" class="flag-img" />
+            <select id="to-currency">
+              <option>Loading...</option>
+            </select>
+          </div>
+        </div>
+
+      </div><!-- end selectors-row -->
+
+      <!-- ===== CONVERT BUTTON ===== -->
+      <button class="convert-btn" id="convert-btn">
+        Convert
+      </button>
+
+      <!-- ===== RESULT DISPLAY AREA ===== -->
+      <!-- Hidden by default; shown after conversion -->
+      <div class="result-box" id="result-box">
+        <p class="result-label">Result</p>
+        <p class="result-value" id="result-value">—</p>
+        <p class="result-rate" id="result-rate"></p>
+      </div>
+
+      <!-- ===== ERROR MESSAGE AREA ===== -->
+      <p class="error-msg" id="error-msg"></p>
+
+      <!-- Footer note -->
+      <p class="footer-note">
+        Rates from <a href="https://open.er-api.com" target="_blank">ExchangeRate-API</a>
+      </p>
+
+    </div><!-- end card -->
+
+    <!-- Linking our external JS file (at bottom so HTML loads first) -->
+    <script src="script.js"></script>
+  </body>
+</html>
